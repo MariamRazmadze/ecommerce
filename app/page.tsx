@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ProductList from "./components/ProductList";
 
 export default function HomePage() {
   return (
@@ -6,6 +7,7 @@ export default function HomePage() {
       <div className="relative aspect-3/1 mb-12">
         <Image src="/kosmoCover.jpg" alt="Kosmo Cover" fill />
       </div>
+      <ProductList />
     </div>
   );
 }
