@@ -13,9 +13,9 @@ const products: ProductType[] = [
     sizes: ["90x200", "120x200", "140x200", "160x200", "180x200"],
     colors: ["white", "gray", "beige"],
     images: {
-      white: "/products/1w.png",
-      gray: "/products/1g.png",
-      beige: "/products/1be.png",
+      white: "/products/1/white.png",
+      gray: "/products/1/gray.png",
+      beige: "/products/1/beige.png",
     },
   },
   {
@@ -29,9 +29,9 @@ const products: ProductType[] = [
     sizes: ["140x200", "160x200", "180x200", "200x200"],
     colors: ["gray", "blue", "white"],
     images: {
-      gray: "/products/2g.png",
-      blue: "/products/2bl.png",
-      white: "/products/2w.png",
+      gray: "/products/2/gray.png",
+      blue: "/products/2/blue.png",
+      white: "/products/2/white.png",
     },
   },
   {
@@ -45,8 +45,8 @@ const products: ProductType[] = [
     sizes: ["90x200", "120x200", "140x200", "160x200"],
     colors: ["white", "beige"],
     images: {
-      white: "/products/3w.png",
-      beige: "/products/3be.png",
+      white: "/products/3/white.png",
+      beige: "/products/3/beige.png",
     },
   },
   {
@@ -60,8 +60,8 @@ const products: ProductType[] = [
     sizes: ["140x200", "160x200", "180x200"],
     colors: ["beige", "green"],
     images: {
-      beige: "/products/4be.png",
-      green: "/products/4gr.png",
+      beige: "/products/4/beige.png",
+      green: "/products/4/green.png",
     },
   },
   {
@@ -75,9 +75,9 @@ const products: ProductType[] = [
     sizes: ["70x140", "80x160", "90x190", "90x200"],
     colors: ["blue", "purple", "white"],
     images: {
-      blue: "/products/5bl.png",
-      purple: "/products/5p.png",
-      white: "/products/5w.png",
+      blue: "/products/5/blue.png",
+      purple: "/products/5/purple.png",
+      white: "/products/5/white.png",
     },
   },
   {
@@ -91,9 +91,9 @@ const products: ProductType[] = [
     sizes: ["120x200", "140x200", "160x200", "180x200"],
     colors: ["gray", "black", "blue"],
     images: {
-      gray: "/products/6g.png",
-      black: "/products/6b.png",
-      blue: "/products/6bl.png",
+      gray: "/products/6/gray.png",
+      black: "/products/6/black.png",
+      blue: "/products/6/blue.png",
     },
   },
 ];
