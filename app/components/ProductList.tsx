@@ -2,8 +2,13 @@ import { Suspense } from "react";
 import Categories from "./Categories";
 import products from "../Products";
 import ProductCard from "./ProductCard";
+import Link from "next/link";
 
-export default function ProductList() {
+export default function ProductList({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
   return (
     <div className="w-full">
       <Suspense fallback={null}>
@@ -14,6 +19,16 @@ export default function ProductList() {
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
+      <Suspense fallback={null}>
+        {searchParams.then(({ category }) => (
+          <Link
+            href={category ? `/products/?category=${category}` : "/products"}
+            className="flex justify-end mt-4 underline text-sm text-gray-400"
+          >
+            ყველა პროდუქტი
+          </Link>
+        ))}
+      </Suspense>
     </div>
   );
 }
