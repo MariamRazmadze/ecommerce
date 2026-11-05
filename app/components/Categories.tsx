@@ -24,7 +24,7 @@ const categories = [
     slug: "memory-foam",
   },
   {
-    name: "Hybrid & Spring",
+    name: "Hybrid",
     icon: <Layers className="w-4 h-4" />,
     slug: "hybrid",
   },
@@ -34,7 +34,7 @@ const categories = [
     slug: "orthopedic",
   },
   {
-    name: "Organic & Latex",
+    name: "Organic",
     icon: <Leaf className="w-4 h-4" />,
     slug: "organic",
   },
@@ -49,7 +49,7 @@ const categories = [
     slug: "cooling",
   },
   {
-    name: "Bedding & Toppers",
+    name: "Bedding",
     icon: <BedDouble className="w-4 h-4" />,
     slug: "bedding",
   },

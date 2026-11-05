@@ -11,7 +11,7 @@ export default function HomePage({
       <div className="relative aspect-3/1 mb-12">
         <Image src="/kosmoCover.jpg" alt="Kosmo Cover" fill />
       </div>
-      <ProductList searchParams={searchParams} />
+      <ProductList searchParams={searchParams} variant="homepage" />
     </div>
   );
 }
