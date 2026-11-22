@@ -3,7 +3,7 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import { CartItemsType } from "../types";
 import { ArrowRight, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import ShippingForm from "../components/ShippingForm";
 import PaymentForm from "../components/PaymentForm";
 import Image from "next/image";
@@ -72,7 +72,7 @@ const cartItems: CartItemsType = [
     selectedColor: "beige",
   },
 ];
-export default function CartPage() {
+function CartContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [shippingForm, setShippingForm] = useState(null);
@@ -200,5 +200,13 @@ export default function CartPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function CartPage() {
+  return (
+    <Suspense fallback={null}>
+      <CartContent />
+    </Suspense>
   );
 }
