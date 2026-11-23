@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { CartItemsType } from "../types";
+import { CartItemsType, ShippingFormInputs } from "../types";
 import { ArrowRight, Trash2 } from "lucide-react";
 import { Suspense, useState } from "react";
 import ShippingForm from "../components/ShippingForm";
@@ -75,7 +75,9 @@ const cartItems: CartItemsType = [
 function CartContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [shippingForm, setShippingForm] = useState(null);
+  const [shippingForm, setShippingForm] = useState<ShippingFormInputs | null>(
+    null,
+  );
   const activeStep = parseInt(searchParams.get("step") || "1");
   return (
     <div className="flex flex-col gap-8 items-center justify-center mt-12">
@@ -143,7 +145,7 @@ function CartContent() {
               </div>
             ))
           ) : activeStep === 2 ? (
-            <ShippingForm />
+            <ShippingForm setShippingForm={setShippingForm} />
           ) : activeStep === 3 && shippingForm ? (
             <PaymentForm />
           ) : (

@@ -1,8 +1,14 @@
-import { useForm } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { ShippingFormInputs, shippingFormSchema } from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
-export default function ShippingForm() {
+export default function ShippingForm({
+  setShippingForm,
+}: {
+  setShippingForm: (data: ShippingFormInputs) => void;
+}) {
   const {
     register,
     handleSubmit,
@@ -10,17 +16,98 @@ export default function ShippingForm() {
   } = useForm<ShippingFormInputs>({
     resolver: zodResolver(shippingFormSchema),
   });
+  const router = useRouter();
+  const handleShippingForm: SubmitHandler<ShippingFormInputs> = (data) => {
+    setShippingForm(data);
+    router.push("/cart?step=3", { scroll: false });
+  };
   return (
-    <form className="flex flex-col gap-4">
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={handleSubmit(handleShippingForm)}
+    >
       <div className="flex flex-col gap-1">
-        <label htmlFor="name">სახელი</label>
+        <label htmlFor="name" className="text-xs text-gray-500 font-medium">
+          სახელი
+        </label>
         <input
+          className="border-b border-gray-200 py-2 outline-none text-sm"
           type="text"
-          placeholder="შეიყვანეთ სახელი"
+          id="name"
+          placeholder="გიორგი ბერიძე"
           {...register("name")}
         />
-        {errors.name && <p>{errors.name.message}</p>}
+        {errors.name && (
+          <p className="text-xs text-red-500">{errors.name.message}</p>
+        )}
       </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="email" className="text-xs text-gray-500 font-medium">
+          ელ. ფოსტა
+        </label>
+        <input
+          className="border-b border-gray-200 py-2 outline-none text-sm"
+          type="email"
+          id="email"
+          placeholder="example@gmail.com"
+          {...register("email")}
+        />
+        {errors.email && (
+          <p className="text-xs text-red-500">{errors.email.message}</p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="phone" className="text-xs text-gray-500 font-medium">
+          ტელეფონი
+        </label>
+        <input
+          className="border-b border-gray-200 py-2 outline-none text-sm"
+          type="text"
+          id="phone"
+          placeholder="555123456"
+          {...register("phone")}
+        />
+        {errors.phone && (
+          <p className="text-xs text-red-500">{errors.phone.message}</p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="address" className="text-xs text-gray-500 font-medium">
+          მისამართი
+        </label>
+        <input
+          className="border-b border-gray-200 py-2 outline-none text-sm"
+          type="text"
+          id="address"
+          placeholder="ჭავჭავაძის გამზ. 12"
+          {...register("address")}
+        />
+        {errors.address && (
+          <p className="text-xs text-red-500">{errors.address.message}</p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="city" className="text-xs text-gray-500 font-medium">
+          ქალაქი
+        </label>
+        <input
+          className="border-b border-gray-200 py-2 outline-none text-sm"
+          type="text"
+          id="city"
+          placeholder="თბილისი"
+          {...register("city")}
+        />
+        {errors.city && (
+          <p className="text-xs text-red-500">{errors.city.message}</p>
+        )}
+      </div>
+      <button
+        type="submit"
+        className="w-full bg-gray-800 hover:bg-gray-900 transition-all duration-300 text-white p-2 rounded-lg cursor-pointer flex items-center justify-center gap-2"
+      >
+        გაგრძელება
+        <ArrowRight className="w-3 h-3" />
+      </button>
     </form>
   );
 }
