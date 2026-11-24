@@ -4,8 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProductType } from "../types";
 import { ShoppingBag } from "lucide-react";
+import useCartStore from "../stores/cartStore";
+import { toast } from "react-toastify";
 
 export default function ProductCard({ product }: { product: ProductType }) {
+  const { addToCart } = useCartStore();
   const [productTypes, setProductTypes] = useState({
     size: product.sizes[0],
     color: product.colors[0],
@@ -21,6 +24,16 @@ export default function ProductCard({ product }: { product: ProductType }) {
       ...prev,
       [type]: value,
     }));
+  };
+
+  const handleAddToCart = () => {
+    addToCart({
+      ...product,
+      quantity: 1,
+      selectedSize: productTypes.size,
+      selectedColor: productTypes.color,
+    });
+    toast.success("პროდუქტი დაემატა კალათაში");
   };
   return (
     <div className="shadow-lg rounded-lg overflow-hidden">
@@ -83,7 +96,10 @@ export default function ProductCard({ product }: { product: ProductType }) {
         {/* price and add to cart */}
         <div className="flex items-center justify-between">
           <p className="font-medium">{product.price.toFixed(2)}₾</p>
-          <button className="ring-1 ring-gray-200 shadow-lg rounded-md px-2 py-1 text-sm cursor-pointer hover:text-white hover:bg-black transition-all duration-300 flex items-center gap-2">
+          <button
+            onClick={handleAddToCart}
+            className="ring-1 ring-gray-200 shadow-lg rounded-md px-2 py-1 text-sm cursor-pointer hover:text-white hover:bg-black transition-all duration-300 flex items-center gap-2"
+          >
             <ShoppingBag className="w-4 h-4" />
             დამატება
           </button>
