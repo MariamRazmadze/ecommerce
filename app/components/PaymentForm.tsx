@@ -3,7 +3,7 @@ import { PaymentFormInputs, paymentFormSchema } from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ShoppingCart } from "lucide-react";
 import { useRouter } from "next/navigation";
-
+import Image from "next/image";
 export default function PaymentForm() {
   const {
     register,
@@ -99,6 +99,15 @@ export default function PaymentForm() {
         {errors.cvv && (
           <p className="text-xs text-red-500">{errors.cvv.message}</p>
         )}
+      </div>
+      <div className="flex items-center gap-2 mt-4">
+        <Image
+          src="/cards.png"
+          alt="cards"
+          width={50}
+          height={25}
+          className="rounded-md"
+        />
       </div>
       <button
         type="submit"
