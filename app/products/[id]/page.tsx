@@ -22,6 +22,19 @@ const product: ProductType = {
 
 type SearchParams = Promise<{ color?: string; size?: string }>;
 
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
+  const { id } = await params;
+  // TODO: get the product by id from db
+  // TEMPORARY:
+  return {
+    title: product.name,
+    description: product.description,
+  };
+};
 export default function ProductPage({
   searchParams,
 }: {
