@@ -1,6 +1,7 @@
 "use client";
 
 import { createColumnHelper } from "@tanstack/react-table";
+import { ArrowUpDown } from "lucide-react";
 
 import { type DataTableFeatures } from "./data-table-features";
 import { cn } from "cn";
@@ -34,7 +35,17 @@ export const columns = columnHelper.columns([
     header: "Username",
   }),
   columnHelper.accessor("email", {
-    header: "Email",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Email
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
   }),
   columnHelper.accessor("status", {
     header: "Status",
