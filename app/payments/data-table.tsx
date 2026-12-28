@@ -30,12 +30,14 @@ export function DataTable<TData extends RowData>({
   data,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = useState<SortingState>([]);
+  const [rowSelection, setRowSelection] = useState({});
   const table = useTable({
     features,
     data,
     columns,
+    onRowSelectionChange: setRowSelection,
     onSortingChange: setSorting,
-    state: { sorting },
+    state: { sorting, rowSelection },
   });
 
   return (
