@@ -2,76 +2,119 @@ import Image from "next/image";
 import { Card, CardContent, CardFooter, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 
-const popularContent = [
+const popularProducts = [
   {
     id: 1,
-    title: "TypeScript Tutorial",
-    badge: "coding",
-    image: "https://picsum.photos/200/300",
-    count: 400,
+    name: "CloudRest Memory Foam Mattress",
+    shortDescription:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    description:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    price: 349.9,
+    sizes: ["90x200", "120x200", "140x200", "160x200", "180x200"],
+    colors: ["white", "gray", "beige"],
+    images: {
+      white: "/products/1/white.png",
+      gray: "/products/1/gray.png",
+      beige: "/products/1/beige.png",
+    },
   },
   {
     id: 2,
-    title: "React Hooks Explained",
-    badge: "coding",
-    image: "https://picsum.photos/seed/12/200/300",
-    count: 820,
+    name: "DreamCore Hybrid Pocket Spring",
+    shortDescription:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    description:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    price: 499.9,
+    sizes: ["140x200", "160x200", "180x200", "200x200"],
+    colors: ["gray", "blue", "white"],
+    images: {
+      gray: "/products/2/gray.png",
+      blue: "/products/2/blue.png",
+      white: "/products/2/white.png",
+    },
   },
   {
     id: 3,
-    title: "Building a Dashboard with Tailwind",
-    badge: "design",
-    image: "https://picsum.photos/seed/13/200/300",
-    count: 650,
+    name: "OrthoFirm Support Mattress",
+    shortDescription:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    description:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    price: 279.9,
+    sizes: ["90x200", "120x200", "140x200", "160x200"],
+    colors: ["white", "beige"],
+    images: {
+      white: "/products/3/white.png",
+      beige: "/products/3/beige.png",
+    },
   },
   {
     id: 4,
-    title: "Next.js Routing Guide",
-    badge: "coding",
-    image: "https://picsum.photos/seed/14/200/300",
-    count: 1200,
+    name: "NaturaLatex Organic Mattress",
+    shortDescription:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    description:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    price: 599.9,
+    sizes: ["140x200", "160x200", "180x200"],
+    colors: ["beige", "green"],
+    images: {
+      beige: "/products/4/beige.png",
+      green: "/products/4/green.png",
+    },
   },
   {
     id: 5,
-    title: "Color Theory for UI",
-    badge: "design",
-    image: "https://picsum.photos/seed/15/200/300",
-    count: 300,
+    name: "LittleNest Kids Foam Mattress",
+    shortDescription:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    description:
+      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+    price: 149.9,
+    sizes: ["70x140", "80x160", "90x190", "90x200"],
+    colors: ["blue", "purple", "white"],
+    images: {
+      blue: "/products/5/blue.png",
+      purple: "/products/5/purple.png",
+      white: "/products/5/white.png",
+    },
   },
 ];
 
-const latestTransations = [
+const latestTransactions = [
   {
     id: 1,
-    title: "subscription renewal",
+    title: "Order Payment",
     badge: "Mariam Razmadze",
     image: "https://picsum.photos/200/300",
     count: 1500,
   },
   {
     id: 2,
-    title: "Payment for Services",
+    title: "Order Payment",
     badge: "Giorgi Beridze",
     image: "https://picsum.photos/seed/2/200/300",
     count: 2400,
   },
   {
     id: 3,
-    title: "subscription renewal",
+    title: "Order Payment",
     badge: "Nino Kapanadze",
     image: "https://picsum.photos/seed/3/200/300",
     count: 1100,
   },
   {
     id: 4,
-    title: "subscription renewal",
+    title: "Order Payment",
     badge: "Luka Tsiklauri",
     image: "https://picsum.photos/seed/4/200/300",
     count: 3200,
   },
   {
     id: 5,
-    title: "Payment for Services",
+    title: "Order Payment",
     badge: "Tamar Gelashvili",
     image: "https://picsum.photos/seed/5/200/300",
     count: 900,
@@ -79,36 +122,60 @@ const latestTransations = [
 ];
 
 export default function CardList({ title }: { title: string }) {
-  const list = title === "popularContent" ? popularContent : latestTransations;
   return (
     <div className="">
       <h1 className="text-lg font-medium mb-6">{title}</h1>
       <div className="flex flex-col gap-2">
-        {list.map((item) => (
-          <Card
-            key={item.id}
-            className="flex-row items-center justify-between gap-4 px-4 has-data-[slot=card-footer]:pb-(--card-spacing)"
-          >
-            <div className="w-12 h-12 rounded-sm relative overflow-hidden">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="48px"
-                className="object-cover"
-              />
-            </div>
-            <CardContent className="flex-1 p-0">
-              <CardTitle className="text-sm font-medium">
-                {item.title}
-              </CardTitle>
-              <Badge variant="secondary">{item.badge}</Badge>
-            </CardContent>
-            <CardFooter className="border-t-0 bg-transparent rounded-none p-0">
-              {item.count / 1000}K
-            </CardFooter>
-          </Card>
-        ))}
+        {title === "Popular Products"
+          ? popularProducts.map((item) => (
+              <Card
+                key={item.id}
+                className="flex-row items-center justify-between gap-4 px-4 has-data-[slot=card-footer]:pb-(--card-spacing)"
+              >
+                <div className="w-12 h-12 rounded-sm relative overflow-hidden">
+                  <Image
+                    src={Object.values(item.images)[0] || ""}
+                    alt={item.name}
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
+                </div>
+                <CardContent className="flex-1 p-0">
+                  <CardTitle className="text-sm font-medium">
+                    {item.name}
+                  </CardTitle>
+                </CardContent>
+                <CardFooter className="border-t-0 bg-transparent rounded-none p-0">
+                  {item.price} ₾
+                </CardFooter>
+              </Card>
+            ))
+          : latestTransactions.map((item) => (
+              <Card
+                key={item.id}
+                className="flex-row items-center justify-between gap-4 px-4 has-data-[slot=card-footer]:pb-(--card-spacing)"
+              >
+                <div className="w-12 h-12 rounded-sm relative overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
+                </div>
+                <CardContent className="flex-1 p-0">
+                  <CardTitle className="text-sm font-medium">
+                    {item.title}
+                  </CardTitle>
+                  <Badge variant="secondary">{item.badge}</Badge>
+                </CardContent>
+                <CardFooter className="border-t-0 bg-transparent rounded-none p-0">
+                  {item.count / 1000}K
+                </CardFooter>
+              </Card>
+            ))}
       </div>
     </div>
   );
