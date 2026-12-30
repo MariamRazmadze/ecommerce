@@ -1,4 +1,3 @@
-import CardList from "@/components/CardList";
 import {
   HoverCard,
   HoverCardContent,
@@ -16,7 +15,6 @@ import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import Link from "next/link";
 import { BadgeCheck, Candy, Citrus, Shield } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import EditUser from "@/components/EditUser";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -111,6 +109,21 @@ export default function SingleUserPage() {
               </HoverCard>
             </div>
           </div>
+          {/* User Card Container */}
+          <div className="bg-primary-foreground p-4 rounded-lg space-y-2">
+            <div className="flex items-center gap-2">
+              <Avatar className="size-12">
+                <AvatarImage src="https://github.com/MariamRazmadze.png" />
+                <AvatarFallback>MR</AvatarFallback>
+              </Avatar>
+              <h1 className="text-xl font-semibold">Mariam Razmadze</h1>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              Obcaecati rem magni non sit atque, ex nobis ipsum vero? Vero,
+              maiores?
+            </p>
+          </div>
           {/* Information Container */}
           <div className="bg-primary-foreground p-4 rounded-lg">
             <div className="flex items-center justify-between">
@@ -145,8 +158,8 @@ export default function SingleUserPage() {
                 <span className="">სატესტო მისამართი</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-bold">როლი:</span>
-                <Badge>ადმინისტრატორი</Badge>
+                <span className="font-bold">ქალაქი:</span>
+                <span className="">თბილისი</span>
               </div>
             </div>
             <p className="text-sm text-muted-foreground mt-4">
@@ -154,27 +167,9 @@ export default function SingleUserPage() {
             </p>
           </div>
           {/* Card List Container */}
-          <div className="bg-primary-foreground p-4 rounded-lg">
-            <CardList title="Recent Transactions" />
-          </div>
         </div>
         {/* Right */}
         <div className="w-full xl:w-2/3 space-y-6">
-          {/* User Card Container */}
-          <div className="bg-primary-foreground p-4 rounded-lg space-y-2">
-            <div className="flex items-center gap-2">
-              <Avatar className="size-12">
-                <AvatarImage src="https://github.com/MariamRazmadze.png" />
-                <AvatarFallback>MR</AvatarFallback>
-              </Avatar>
-              <h1 className="text-xl font-semibold">Mariam Razmadze</h1>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-              Obcaecati rem magni non sit atque, ex nobis ipsum vero? Vero,
-              maiores?
-            </p>
-          </div>
           {/* Chart Container */}
           <div className="bg-primary-foreground p-4 rounded-lg">
             <h1 className="text-xl font-semibold">მომხმარებლის აქტივობა</h1>
