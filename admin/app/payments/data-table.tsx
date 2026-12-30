@@ -19,6 +19,7 @@ import {
 import { features, type DataTableFeatures } from "./data-table-features";
 import { DataTablePagination } from "@/components/TablePagination";
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[];
@@ -42,6 +43,14 @@ export function DataTable<TData extends RowData>({
 
   return (
     <div className="overflow-hidden rounded-md border">
+      {Object.keys(rowSelection).length > 0 && (
+        <div className="flex justify-end">
+          <button className="flex items-center gap-2 bg-red-500 text-white px-2 py-1 text-sm rounded-md m-4 cursor-pointer">
+            <Trash2 className="w-4 h-4" />
+            გადახდ(ებ)ის წაშლა
+          </button>
+        </div>
+      )}
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
