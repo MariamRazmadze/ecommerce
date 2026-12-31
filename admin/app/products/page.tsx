@@ -1,104 +1,102 @@
-import { columns, Payment } from "./columns";
+import { columns, Product } from "./columns";
 import { DataTable } from "./data-table";
 
-async function getData(): Promise<Payment[]> {
+async function getData(): Promise<Product[]> {
   // Fetch data from your API here.
   return [
     {
-      id: "728ed52f",
-      amount: 100,
-      status: "pending",
-      email: "m@example.com",
-      userId: "69",
-      fullName: "m",
+      id: 1,
+      name: "CloudRest Memory Foam Mattress",
+      shortDescription:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      description:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      price: 349.9,
+      sizes: ["90x200", "120x200", "140x200", "160x200", "180x200"],
+      colors: ["white", "gray", "beige"],
+      images: {
+        white: "/products/1/white.png",
+        gray: "/products/1/gray.png",
+        beige: "/products/1/beige.png",
+      },
     },
     {
-      id: "489e1d42",
-      amount: 125,
-      status: "processing",
-      email: "nino@example.com",
-      userId: "37",
-      fullName: "nino",
+      id: 2,
+      name: "DreamCore Hybrid Pocket Spring",
+      shortDescription:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      description:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      price: 499.9,
+      sizes: ["140x200", "160x200", "180x200", "200x200"],
+      colors: ["gray", "blue", "white"],
+      images: {
+        gray: "/products/2/gray.png",
+        blue: "/products/2/blue.png",
+        white: "/products/2/white.png",
+      },
     },
     {
-      id: "a3f91c07",
-      amount: 316,
-      status: "success",
-      email: "giorgi@example.com",
-      userId: "82",
-      fullName: "giorgi",
+      id: 3,
+      name: "OrthoFirm Support Mattress",
+      shortDescription:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      description:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      price: 279.9,
+      sizes: ["90x200", "120x200", "140x200", "160x200"],
+      colors: ["white", "beige"],
+      images: {
+        white: "/products/3/white.png",
+        beige: "/products/3/beige.png",
+      },
     },
     {
-      id: "5c2be8d1",
-      amount: 242,
-      status: "success",
-      email: "levan@example.com",
-      userId: "74",
-      fullName: "levan",
+      id: 4,
+      name: "NaturaLatex Organic Mattress",
+      shortDescription:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      description:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      price: 599.9,
+      sizes: ["140x200", "160x200", "180x200"],
+      colors: ["beige", "green"],
+      images: {
+        beige: "/products/4/beige.png",
+        green: "/products/4/green.png",
+      },
     },
     {
-      id: "e07d46ab",
-      amount: 837,
-      status: "processing",
-      email: "luka@example.com",
-      userId: "77",
-      fullName: "luka",
+      id: 5,
+      name: "LittleNest Kids Foam Mattress",
+      shortDescription:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      description:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      price: 149.9,
+      sizes: ["70x140", "80x160", "90x190", "90x200"],
+      colors: ["blue", "purple", "white"],
+      images: {
+        blue: "/products/5/blue.png",
+        purple: "/products/5/purple.png",
+        white: "/products/5/white.png",
+      },
     },
     {
-      id: "91b3fa6e",
-      amount: 721,
-      status: "failed",
-      email: "carmella@example.com",
-      userId: "5",
-      fullName: "carmella",
-    },
-    {
-      id: "c84a205f",
-      amount: 59,
-      status: "pending",
-      email: "david@example.com",
-      userId: "77",
-      fullName: "david",
-    },
-    {
-      id: "3d6e97b4",
-      amount: 450,
-      status: "success",
-      email: "salome@example.com",
-      userId: "66",
-      fullName: "salome",
-    },
-    {
-      id: "f12c8a39",
-      amount: 980,
-      status: "failed",
-      email: "monserrat@example.com",
-      userId: "51",
-      fullName: "monserrat",
-    },
-    {
-      id: "6ab05de2",
-      amount: 175,
-      status: "pending",
-      email: "ken@example.com",
-      userId: "87",
-      fullName: "ken",
-    },
-    {
-      id: "b79f13c8",
-      amount: 634,
-      status: "success",
-      email: "silas@example.com",
-      userId: "89",
-      fullName: "silas",
-    },
-    {
-      id: "20e4d7fa",
-      amount: 88,
-      status: "processing",
-      email: "abe@example.com",
-      userId: "9",
-      fullName: "abe",
+      id: 6,
+      name: "FrostSleep Cooling Gel Mattress",
+      shortDescription:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      description:
+        "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
+      price: 429.9,
+      sizes: ["120x200", "140x200", "160x200", "180x200"],
+      colors: ["gray", "black", "blue"],
+      images: {
+        gray: "/products/6/gray.png",
+        black: "/products/6/black.png",
+        blue: "/products/6/blue.png",
+      },
     },
   ];
 }
@@ -109,7 +107,7 @@ export default async function ProductsPage() {
   return (
     <div className="container mx-auto py-10">
       <div className="mb-8 px-4 py-2 bg-secondary rounded-md">
-        <h1 className="font-semibold">გადახდები</h1>
+        <h1 className="font-semibold">პროდუქტები</h1>
       </div>
       <DataTable columns={columns} data={data} />
     </div>

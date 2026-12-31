@@ -3,9 +3,9 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
+import Image from "next/image";
 
 import { type DataTableFeatures } from "./data-table-features";
-import { cn } from "cn";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -21,17 +21,19 @@ import Link from "next/link";
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
-export type Payment = {
-  id: string;
-  amount: number;
-  status: "pending" | "processing" | "success" | "failed";
-  email: string;
-  userId: string;
-  fullName: string;
+export type Product = {
+  id: number | string;
+  price: number;
+  name: string;
+  shortDescription: string;
+  description: string;
+  sizes: string[];
+  colors: string[];
+  images: Record<string, string>;
 };
 
 // Use `accessor` for data columns and `display` for columns without one.
-const columnHelper = createColumnHelper<DataTableFeatures, Payment>();
+const columnHelper = createColumnHelper<DataTableFeatures, Product>();
 
 export const columns = columnHelper.columns([
   columnHelper.display({
@@ -43,92 +45,81 @@ export const columns = columnHelper.columns([
           table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label="ყველას მონიშვნა"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label="რიგის მონიშვნა"
       />
     ),
     enableSorting: false,
     enableHiding: false,
   }),
-  columnHelper.accessor("fullName", {
-    header: "Username",
+  columnHelper.accessor("images", {
+    header: "სურათი",
+    cell: ({ row }) => {
+      const product = row.original;
+      return (
+        <div className="w-9 h-9 relative">
+          <Image
+            src={product.images[product.colors[0]]}
+            alt={product.name}
+            fill
+            className="rounded-full object-cover"
+          />
+        </div>
+      );
+    },
   }),
-  columnHelper.accessor("email", {
+  columnHelper.accessor("name", {
+    header: "დასახელება",
+  }),
+  columnHelper.accessor("price", {
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Email
+          ფასი
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
     },
   }),
-  columnHelper.accessor("status", {
-    header: "Status",
-    cell: ({ row }) => {
-      const status = row.getValue("status");
-      return (
-        <div
-          className={cn(
-            `p-1 rounded-md w-max text-xs`,
-            status === "pending" && "bg-yellow-500/40",
-            status === "success" && "bg-green-500/40",
-            status === "failed" && "bg-red-500/40",
-            status === "processing" && "bg-purple-500/40",
-          )}
-        >
-          {status as string}
-        </div>
-      );
-    },
-  }),
-  columnHelper.accessor("amount", {
-    header: () => <div className="text-right">Amount</div>,
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("amount"));
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(amount);
-
-      return <div className="text-right font-medium">{formatted}</div>;
-    },
+  columnHelper.accessor("shortDescription", {
+    header: "მოკლე აღწერა",
   }),
   columnHelper.display({
     id: "actions",
     cell: ({ row }) => {
-      const payment = row.original;
+      const product = row.original;
 
       return (
         <DropdownMenu>
           <DropdownMenuTrigger
             render={<Button variant="ghost" className="h-8 w-8 p-0" />}
           >
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">მენიუს გახსნა</span>
             <MoreHorizontal className="h-4 w-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>მოქმედებები</DropdownMenuLabel>
               <DropdownMenuItem
-                onClick={() => navigator.clipboard.writeText(payment.id)}
+                onClick={() =>
+                  navigator.clipboard.writeText(product.id.toString())
+                }
               >
-                Copy payment ID
+                დააკოპირე პროდუქტის ID
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>
-                <Link href={`/users/${payment.userId}`}>View customer</Link>
+                <Link href={`/products/${product.id}`}>პროდუქტის ნახვა</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>View payment details</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
