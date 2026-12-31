@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Home,
   Inbox,
@@ -8,8 +10,8 @@ import {
   User2,
   ChevronUp,
   Plus,
-  Projector,
   ChevronDown,
+  FolderKanban,
 } from "lucide-react";
 import {
   Sidebar,
@@ -41,6 +43,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "./ui/collapsible";
+import { Sheet, SheetTrigger } from "./ui/sheet";
+import EditUser from "./EditUser";
 
 const items = [
   { title: "მთავარი", url: "/", icon: Home },
@@ -84,21 +88,25 @@ export default function AppSideBar() {
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>
-          <SidebarGroupLabel>პროექტები</SidebarGroupLabel>
+          <SidebarGroupLabel>პროდუქტები</SidebarGroupLabel>
           <SidebarGroupAction>
-            <Plus /> <span className="sr-only">პროექტის დამატება</span>
+            <Plus /> <span className="sr-only">პროდუქტის დამატება</span>
           </SidebarGroupAction>
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton render={<Link href="/#" />}>
-                  <Projector /> ყველა პროექტის ნახვა
+                <SidebarMenuButton render={<Link href="/products" />}>
+                  <FolderKanban /> ყველა პროდუქტის ნახვა
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton render={<Link href="/#" />}>
-                  <Plus /> პროექტის დამატება
-                </SidebarMenuButton>
+                <Sheet>
+                  <SheetTrigger render={<SidebarMenuButton />}>
+                    <Plus />
+                    პროდუქტის დამატება
+                  </SheetTrigger>
+                  <EditUser />
+                </Sheet>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
@@ -111,19 +119,19 @@ export default function AppSideBar() {
               className="group/trigger"
             >
               ჩაკეცვადი ჯგუფი
-              <ChevronDown className="ml-auto transition-transform group-data-[panel-open]/trigger:rotate-180" />
+              <ChevronDown className="ml-auto transition-transform group-data-panel-open/trigger:rotate-180" />
             </SidebarGroupLabel>
             <CollapsibleContent>
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton render={<Link href="/#" />}>
-                      <Projector /> ყველა პროექტის ნახვა
+                      <FolderKanban /> ყველა პროდუქტის ნახვა
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton render={<Link href="/#" />}>
-                      <Plus /> პროექტის დამატება
+                      <Plus /> პროდუქტის დამატება
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
@@ -138,7 +146,7 @@ export default function AppSideBar() {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton render={<Link href="/#" />}>
-                  <Projector /> ყველა პროექტის ნახვა
+                  <FolderKanban /> ყველა პროდუქტის ნახვა
                 </SidebarMenuButton>
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
@@ -146,7 +154,7 @@ export default function AppSideBar() {
                       render={<Link href="#" />}
                       className="h-auto min-h-7 py-1 leading-snug"
                     >
-                      <Plus /> პროექტის დამატება
+                      <Plus /> პროდუქტის დამატება
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
