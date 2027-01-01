@@ -10,8 +10,8 @@ import {
   User2,
   ChevronUp,
   Plus,
-  ChevronDown,
   FolderKanban,
+  ShoppingBasket,
 } from "lucide-react";
 import {
   Sidebar,
@@ -26,9 +26,6 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarSeparator,
 } from "./ui/sidebar";
 import Link from "next/link";
@@ -38,11 +35,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "./ui/collapsible";
 import { Sheet, SheetTrigger } from "./ui/sheet";
 import EditUser from "./EditUser";
 
@@ -96,14 +88,23 @@ export default function AppSideBar() {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton render={<Link href="/products" />}>
-                  <FolderKanban /> ყველა პროდუქტის ნახვა
+                  <FolderKanban /> <span>ყველა პროდუქტის ნახვა</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <Sheet>
                   <SheetTrigger render={<SidebarMenuButton />}>
                     <Plus />
-                    პროდუქტის დამატება
+                    <span> პროდუქტის დამატება</span>
+                  </SheetTrigger>
+                  <EditUser />
+                </Sheet>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <Sheet>
+                  <SheetTrigger render={<SidebarMenuButton />}>
+                    <Plus />
+                    <span> კატეგორიის დამატება</span>
                   </SheetTrigger>
                   <EditUser />
                 </Sheet>
@@ -111,61 +112,50 @@ export default function AppSideBar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        {/* Collapsible */}
-        <Collapsible>
-          <SidebarGroup>
-            <SidebarGroupLabel
-              render={<CollapsibleTrigger />}
-              className="group/trigger"
-            >
-              ჩაკეცვადი ჯგუფი
-              <ChevronDown className="ml-auto transition-transform group-data-panel-open/trigger:rotate-180" />
-            </SidebarGroupLabel>
-            <CollapsibleContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton render={<Link href="/#" />}>
-                      <FolderKanban /> ყველა პროდუქტის ნახვა
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton render={<Link href="/#" />}>
-                      <Plus /> პროდუქტის დამატება
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </CollapsibleContent>
-          </SidebarGroup>
-        </Collapsible>
-        {/* Nested */}
         <SidebarGroup>
-          <SidebarGroupLabel>ქვემენიუ</SidebarGroupLabel>
+          <SidebarGroupLabel>მომხმარებლები</SidebarGroupLabel>
+          <SidebarGroupAction>
+            <Plus /> <span className="sr-only">მომხმარებლის დამატება</span>
+          </SidebarGroupAction>
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton render={<Link href="/#" />}>
-                  <FolderKanban /> ყველა პროდუქტის ნახვა
+                <SidebarMenuButton render={<Link href="/users" />}>
+                  <User2 /> <span>ყველა მომხმარებლის ნახვა</span>
                 </SidebarMenuButton>
-                <SidebarMenuSub>
-                  <SidebarMenuSubItem>
-                    <SidebarMenuSubButton
-                      render={<Link href="#" />}
-                      className="h-auto min-h-7 py-1 leading-snug"
-                    >
-                      <Plus /> პროდუქტის დამატება
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                  <SidebarMenuSubItem>
-                    <SidebarMenuSubButton
-                      render={<Link href="#" />}
-                      className="h-auto min-h-7 py-1 leading-snug"
-                    >
-                      <Plus /> კატეგორიის დამატება
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                </SidebarMenuSub>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <Sheet>
+                  <SheetTrigger render={<SidebarMenuButton />}>
+                    <Plus />
+                    <span> მომხმარებლის დამატება</span>
+                  </SheetTrigger>
+                  <EditUser />
+                </Sheet>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>შეკვეთები / ტრანზაქციები</SidebarGroupLabel>
+          <SidebarGroupAction>
+            <Plus /> <span className="sr-only">შეკვეთის დამატება</span>
+          </SidebarGroupAction>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton render={<Link href="/payments" />}>
+                  <ShoppingBasket /> <span>ყველა ტრანზაქციის ნახვა</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <Sheet>
+                  <SheetTrigger render={<SidebarMenuButton />}>
+                    <Plus />
+                    შეკვეთის დამატება
+                  </SheetTrigger>
+                  <EditUser />
+                </Sheet>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
