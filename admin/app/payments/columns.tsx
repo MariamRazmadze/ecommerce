@@ -18,6 +18,7 @@ import {
 import { MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { statusLabels } from "@/lib/statusLabels";
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
@@ -43,21 +44,21 @@ export const columns = columnHelper.columns([
           table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label="ყველას მონიშვნა"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label="რიგის მონიშვნა"
       />
     ),
     enableSorting: false,
     enableHiding: false,
   }),
   columnHelper.accessor("fullName", {
-    header: "Username",
+    header: "მომხმარებლის სახელი",
   }),
   columnHelper.accessor("email", {
     header: ({ column }) => {
@@ -66,14 +67,14 @@ export const columns = columnHelper.columns([
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Email
+          ელ. ფოსტა
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
     },
   }),
   columnHelper.accessor("status", {
-    header: "Status",
+    header: "სტატუსი",
     cell: ({ row }) => {
       const status = row.getValue("status");
       return (
@@ -86,13 +87,13 @@ export const columns = columnHelper.columns([
             status === "processing" && "bg-purple-500/40",
           )}
         >
-          {status as string}
+          {statusLabels[row.original.status]}
         </div>
       );
     },
   }),
   columnHelper.accessor("amount", {
-    header: () => <div className="text-right">Amount</div>,
+    header: () => <div className="text-right">თანხა</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"));
       const formatted = new Intl.NumberFormat("en-US", {
@@ -113,22 +114,22 @@ export const columns = columnHelper.columns([
           <DropdownMenuTrigger
             render={<Button variant="ghost" className="h-8 w-8 p-0" />}
           >
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">მენიუს გახსნა</span>
             <MoreHorizontal className="h-4 w-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>მოქმედებები</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => navigator.clipboard.writeText(payment.id)}
               >
-                Copy payment ID
+                დააკოპირე გადახდის ID
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>
-                <Link href={`/users/${payment.userId}`}>View customer</Link>
+                <Link href={`/users/${payment.userId}`}>მომხმარებლის ნახვა</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>View payment details</DropdownMenuItem>
+              <DropdownMenuItem>გადახდის დეტალების ნახვა</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

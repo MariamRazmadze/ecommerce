@@ -11,7 +11,7 @@ export default function HomePage() {
         <AppBarChart />
       </div>
       <div className="bg-primary-foreground p-4 rounded-lg">
-        <CardList title="Latest Transactions" />
+        <CardList title="ბოლო ტრანზაქციები" />
       </div>
       <div className="bg-primary-foreground p-4 rounded-lg">
         <AppPieChart />
@@ -23,7 +23,7 @@ export default function HomePage() {
         <AppAreaChart />
       </div>
       <div className="bg-primary-foreground p-4 rounded-lg">
-        <CardList title="Popular Products" />
+        <CardList title="პოპულარული პროდუქტები" />
       </div>
     </div>
   );

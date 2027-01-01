@@ -86,35 +86,35 @@ const popularProducts = [
 const latestTransactions = [
   {
     id: 1,
-    title: "Order Payment",
+    title: "შეკვეთის გადახდა",
     badge: "Mariam Razmadze",
     image: "https://picsum.photos/200/300",
     count: 1500,
   },
   {
     id: 2,
-    title: "Order Payment",
+    title: "შეკვეთის გადახდა",
     badge: "Giorgi Beridze",
     image: "https://picsum.photos/seed/2/200/300",
     count: 2400,
   },
   {
     id: 3,
-    title: "Order Payment",
+    title: "შეკვეთის გადახდა",
     badge: "Nino Kapanadze",
     image: "https://picsum.photos/seed/3/200/300",
     count: 1100,
   },
   {
     id: 4,
-    title: "Order Payment",
+    title: "შეკვეთის გადახდა",
     badge: "Luka Tsiklauri",
     image: "https://picsum.photos/seed/4/200/300",
     count: 3200,
   },
   {
     id: 5,
-    title: "Order Payment",
+    title: "შეკვეთის გადახდა",
     badge: "Tamar Gelashvili",
     image: "https://picsum.photos/seed/5/200/300",
     count: 900,
@@ -126,7 +126,7 @@ export default function CardList({ title }: { title: string }) {
     <div className="">
       <h1 className="text-lg font-medium mb-6">{title}</h1>
       <div className="flex flex-col gap-2">
-        {title === "Popular Products"
+        {title === "პოპულარული პროდუქტები"
           ? popularProducts.map((item) => (
               <Card
                 key={item.id}

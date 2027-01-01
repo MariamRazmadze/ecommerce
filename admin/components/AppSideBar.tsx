@@ -37,6 +37,7 @@ import {
 } from "./ui/dropdown-menu";
 import { Sheet, SheetTrigger } from "./ui/sheet";
 import EditUser from "./EditUser";
+import AddOrder from "./AddOrder";
 
 const items = [
   { title: "მთავარი", url: "/", icon: Home },
@@ -152,9 +153,9 @@ export default function AppSideBar() {
                 <Sheet>
                   <SheetTrigger render={<SidebarMenuButton />}>
                     <Plus />
-                    შეკვეთის დამატება
+                    <span> შეკვეთის დამატება</span>
                   </SheetTrigger>
-                  <EditUser />
+                  <AddOrder />
                 </Sheet>
               </SidebarMenuItem>
             </SidebarMenu>

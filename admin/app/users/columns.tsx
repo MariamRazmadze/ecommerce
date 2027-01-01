@@ -43,21 +43,21 @@ export const columns = columnHelper.columns([
           table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label="ყველას მონიშვნა"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label="რიგის მონიშვნა"
       />
     ),
     enableSorting: false,
     enableHiding: false,
   }),
   columnHelper.accessor("avatar", {
-    header: "Avatar",
+    header: "სურათი",
     cell: ({ row }) => {
       const user = row.original;
       return (
@@ -73,7 +73,7 @@ export const columns = columnHelper.columns([
     },
   }),
   columnHelper.accessor("fullName", {
-    header: "Username",
+    header: "მომხმარებლის სახელი",
   }),
   columnHelper.accessor("email", {
     header: ({ column }) => {
@@ -82,14 +82,14 @@ export const columns = columnHelper.columns([
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Email
+          ელ. ფოსტა
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
     },
   }),
   columnHelper.accessor("status", {
-    header: "Status",
+    header: "სტატუსი",
     cell: ({ row }) => {
       const status = row.getValue("status");
       return (
@@ -100,7 +100,7 @@ export const columns = columnHelper.columns([
             status === "inactive" && "bg-red-500/40",
           )}
         >
-          {status as string}
+          {status === "active" ? "აქტიური" : "არააქტიური"}
         </div>
       );
     },
@@ -115,12 +115,12 @@ export const columns = columnHelper.columns([
           <DropdownMenuTrigger
             render={<Button variant="ghost" className="h-8 w-8 p-0" />}
           >
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">მენიუს გახსნა</span>
             <MoreHorizontal className="h-4 w-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>მოქმედებები</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => navigator.clipboard.writeText(user.id)}
               >

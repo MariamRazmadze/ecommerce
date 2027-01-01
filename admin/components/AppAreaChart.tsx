@@ -21,21 +21,21 @@ import {
 export const description = "An area chart with gradient fill";
 
 const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
+  { month: "იანვარი", desktop: 186, mobile: 80 },
+  { month: "თებერვალი", desktop: 305, mobile: 200 },
+  { month: "მარტი", desktop: 237, mobile: 120 },
+  { month: "აპრილი", desktop: 73, mobile: 190 },
+  { month: "მაისი", desktop: 209, mobile: 130 },
+  { month: "ივნისი", desktop: 214, mobile: 140 },
 ];
 
 const chartConfig = {
   desktop: {
-    label: "Desktop",
+    label: "კომპიუტერი",
     color: "var(--chart-1)",
   },
   mobile: {
-    label: "Mobile",
+    label: "მობილური",
     color: "var(--chart-2)",
   },
 } satisfies ChartConfig;
@@ -117,10 +117,10 @@ export function AppAreaChart() {
         <div className="flex w-full items-start gap-2 text-sm">
           <div className="grid gap-2">
             <div className="flex items-center gap-2 leading-none font-medium">
-              Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+              ზრდა 5.2%-ით ამ თვეში <TrendingUp className="h-4 w-4" />
             </div>
             <div className="flex items-center gap-2 leading-none text-muted-foreground">
-              January - June 2024
+              იანვარი - ივნისი 2024
             </div>
           </div>
         </div>

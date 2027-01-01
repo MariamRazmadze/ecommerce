@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Card, CardContent } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
 import { ScrollArea } from "./ui/scroll-area";
@@ -8,9 +8,6 @@ import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar1Icon } from "lucide-react";
@@ -41,6 +38,7 @@ export default function TodoList() {
         <PopoverContent align="center" className="p=0 w-auto">
           <Calendar
             mode="single"
+            locale={ka}
             selected={date}
             onSelect={(date) => {
               setDate(date);

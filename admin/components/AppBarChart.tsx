@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/chart";
 
 const chartData = [
-  { month: "January", total: 186, successful: 80 },
-  { month: "February", total: 305, successful: 200 },
-  { month: "March", total: 237, successful: 120 },
-  { month: "April", total: 120, successful: 73 },
-  { month: "May", total: 209, successful: 130 },
-  { month: "June", total: 214, successful: 140 },
+  { month: "იანვარი", total: 186, successful: 80 },
+  { month: "თებერვალი", total: 305, successful: 200 },
+  { month: "მარტი", total: 237, successful: 120 },
+  { month: "აპრილი", total: 120, successful: 73 },
+  { month: "მაისი", total: 209, successful: 130 },
+  { month: "ივნისი", total: 214, successful: 140 },
 ];
 
 const chartConfig = {

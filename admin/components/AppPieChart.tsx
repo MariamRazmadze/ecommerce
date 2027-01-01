@@ -31,7 +31,7 @@ const chartData = [
 
 const chartConfig = {
   visitors: {
-    label: "Visitors",
+    label: "სტუმრები",
   },
   chrome: {
     label: "Chrome",
@@ -50,7 +50,7 @@ const chartConfig = {
     color: "var(--chart-4)",
   },
   other: {
-    label: "Other",
+    label: "სხვა",
     color: "var(--chart-5)",
   },
 } satisfies ChartConfig;
@@ -61,8 +61,8 @@ export function AppPieChart() {
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Pie Chart - Donut with Text</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
+        <CardTitle>სტუმრები ბრაუზერების მიხედვით</CardTitle>
+        <CardDescription>იანვარი - ივნისი 2024</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -103,7 +103,7 @@ export function AppPieChart() {
                           y={(viewBox.cy || 0) + 24}
                           className="fill-muted-foreground"
                         >
-                          Visitors
+                          სტუმარი
                         </tspan>
                       </text>
                     );
@@ -116,11 +116,11 @@ export function AppPieChart() {
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
         <div className="flex items-center gap-2 leading-none font-medium">
-          Trending up by 5.2% this month
+          ზრდა 5.2%-ით ამ თვეში
           <TrendingUp className="h-4 w-4 text-green-500" />
         </div>
         <div className="leading-none text-muted-foreground">
-          Showing total visitors for the last 6 months
+          სტუმრების ჯამური რაოდენობა ბოლო 6 თვეში
         </div>
       </CardFooter>
     </Card>
