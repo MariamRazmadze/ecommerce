@@ -38,6 +38,9 @@ import {
 import { Sheet, SheetTrigger } from "./ui/sheet";
 import EditUser from "./EditUser";
 import AddOrder from "./AddOrder";
+import AddUser from "./AddUser";
+import AddCategory from "./AddCategory";
+import AddProduct from "./AddProduct";
 
 const items = [
   { title: "მთავარი", url: "/", icon: Home },
@@ -98,7 +101,7 @@ export default function AppSideBar() {
                     <Plus />
                     <span> პროდუქტის დამატება</span>
                   </SheetTrigger>
-                  <EditUser />
+                  <AddProduct />
                 </Sheet>
               </SidebarMenuItem>
               <SidebarMenuItem>
@@ -107,7 +110,7 @@ export default function AppSideBar() {
                     <Plus />
                     <span> კატეგორიის დამატება</span>
                   </SheetTrigger>
-                  <EditUser />
+                  <AddCategory />
                 </Sheet>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -131,7 +134,7 @@ export default function AppSideBar() {
                     <Plus />
                     <span> მომხმარებლის დამატება</span>
                   </SheetTrigger>
-                  <EditUser />
+                  <AddUser />
                 </Sheet>
               </SidebarMenuItem>
             </SidebarMenu>
